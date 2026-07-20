@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDX 1% Shareholder Ownership</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f7f8fa; --panel-2:#eef1f5; --line:#dfe3e9;
+  --ink:#14181f; --ink-2:#5a6472; --ink-3:#8b95a3;
+  --accent:#1f5fd0; --accent-soft:#e8f0fe;
+  --up:#0f7a52; --up-soft:#e3f5ed; --down:#b3261e; --down-soft:#fdeceb;
+  --new:#1f5fd0; --new-soft:#e8f0fe; --warn:#8a5a00; --warn-soft:#fdf3e0;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1218; --panel:#161b23; --panel-2:#1d232d; --line:#2a323d;
+    --ink:#e6eaf0; --ink-2:#9aa5b4; --ink-3:#6b7788;
+    --accent:#6ea0ff; --accent-soft:#16233c;
+    --up:#48c795; --up-soft:#10261e; --down:#ff7b70; --down-soft:#2a1614;
+    --new:#6ea0ff; --new-soft:#16233c; --warn:#e0a94a; --warn-soft:#2a2113;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1500px;margin:0 auto;padding:0 20px 60px}
+header{border-bottom:1px solid var(--line);padding:18px 0 0}
+.title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;letter-spacing:-.01em;font-weight:650}
+.sub{color:var(--ink-2);font-size:12.5px}
+.meta-line{color:var(--ink-3);font-size:12px;margin-top:5px}
+.tabs{display:flex;gap:2px;margin-top:16px;flex-wrap:wrap}
+.tab{
+  padding:8px 15px;border:none;background:none;color:var(--ink-2);cursor:pointer;
+  font-size:13.5px;font-family:inherit;border-bottom:2px solid transparent;
+}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.tab .cnt{color:var(--ink-3);font-size:11.5px;margin-left:5px}
+
+.bar{
+  display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;
+  padding:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;margin:18px 0;
+}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600}
+input,select{
+  font:13px/1.3 inherit;padding:7px 9px;border:1px solid var(--line);
+  border-radius:5px;background:var(--bg);color:var(--ink);min-width:120px;
+}
+input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+input[type=search]{min-width:280px}
+.btn{
+  font:13px inherit;padding:7px 12px;border:1px solid var(--line);border-radius:5px;
+  background:var(--bg);color:var(--ink);cursor:pointer;
+}
+.btn:hover{background:var(--panel-2)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:flex;gap:0}
+.seg .btn{border-radius:0;margin-left:-1px}
+.seg .btn:first-child{border-radius:5px 0 0 5px;margin-left:0}
+.seg .btn:last-child{border-radius:0 5px 5px 0}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600}
+.card .v{font-size:21px;font-weight:650;font-family:var(--mono);margin-top:3px;letter-spacing:-.02em}
+.card .n{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{
+  position:sticky;top:0;background:var(--panel-2);z-index:2;font-size:11px;
+  text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);font-weight:650;
+  cursor:pointer;user-select:none;
+}
+thead th.no-sort{cursor:default}
+thead th .ind{color:var(--accent);margin-left:3px}
+tbody tr:hover{background:var(--panel)}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .mut{color:var(--ink-3)}
+.lnk{color:var(--accent);cursor:pointer;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.tag{
+  display:inline-block;padding:1.5px 7px;border-radius:99px;font-size:11px;
+  font-weight:650;letter-spacing:.01em;
+}
+.t-add{background:var(--up-soft);color:var(--up)}
+.t-red{background:var(--down-soft);color:var(--down)}
+.t-new{background:var(--new-soft);color:var(--new)}
+.t-bel{background:var(--warn-soft);color:var(--warn)}
+.t-hold{background:var(--panel-2);color:var(--ink-3)}
+.t-ca{background:var(--warn-soft);color:var(--warn);margin-left:5px;font-size:10px}
+.bound{font-style:italic}
+.note{
+  background:var(--warn-soft);border:1px solid var(--warn);color:var(--warn);
+  border-radius:8px;padding:11px 14px;font-size:12.5px;margin-bottom:16px;
+}
+.note b{font-weight:700}
+.info{color:var(--ink-2);font-size:12.5px;margin:10px 0}
+.empty{padding:40px 20px;text-align:center;color:var(--ink-3);font-size:13.5px}
+.results{max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.res-item{padding:8px 13px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.res-item:last-child{border-bottom:none}
+.res-item:hover{background:var(--accent-soft)}
+.res-item .r-n{font-weight:550}
+.res-item .r-m{color:var(--ink-3);font-size:12px;font-family:var(--mono)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.hd h2{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
+.hd .h-m{color:var(--ink-2);font-size:12.5px}
+.pill{display:inline-block;background:var(--panel-2);color:var(--ink-2);border-radius:99px;padding:2px 9px;font-size:11.5px;margin-right:5px}
+.legend{font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.7}
+.legend code{background:var(--panel-2);padding:1px 5px;border-radius:3px;font-size:11.5px}
+h3{font-size:14px;margin:20px 0 9px;font-weight:650}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border-bottom:none}
+.kv .kk{color:var(--ink-2)}
+.kv .vv{font-family:var(--mono);font-weight:600}
+.ok{color:var(--up)} .bad{color:var(--down)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="title">
+    <h1>IDX 1% Shareholder Ownership</h1>
+    <span class="sub" id="hdr-range"></span>
+  </div>
+  <div class="meta-line" id="hdr-meta"></div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="main"></main>
+</div>
+
+<script src="data/processed/ownership.js"></script>
+<script>
+(function(){
+"use strict";
+
+var D = window.OWNERSHIP_DATA;
+if(!D){
+  document.getElementById('main').innerHTML =
+    '<div class="note" style="margin-top:20px"><b>Data not loaded.</b> '+
+    'Expected <code>data/processed/ownership.js</code>. Run <code>python scripts/build_data.py</code> first.</div>';
+  return;
+}
+
+var DIM = D.dim, POS = D.positions, PER = D.meta.periods, NP = PER.length;
+var S_PRESENT=0, S_NEW=1, S_ADD=2, S_HOLD=3, S_REDUCE=4, S_BELOW=5;
+
+// ---------- formatting ----------
+function fShares(v){ return v==null ? '—' : v.toLocaleString('en-US'); }
+function fPct(v){ return v==null ? '—' : v.toFixed(2)+'%'; }
+function fSignedShares(v){
+  if(v==null) return '—';
+  return (v>0?'+':'') + v.toLocaleString('en-US');
+}
+function fSignedPp(v,bounded){
+  if(v==null) return '—';
+  var s = (v>0?'+':'') + v.toFixed(2) + ' pp';
+  return bounded ? '≥ '+s : s;
+}
+function cls(v){ return v==null||v===0 ? '' : (v>0?'up':'down'); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+var STATUS_META = {};
+STATUS_META[S_PRESENT] = {t:'Present',   c:'t-hold'};
+STATUS_META[S_NEW]     = {t:'New ≥1%', c:'t-new'};
+STATUS_META[S_ADD]     = {t:'Added',     c:'t-add'};
+STATUS_META[S_HOLD]    = {t:'Unchanged', c:'t-hold'};
+STATUS_META[S_REDUCE]  = {t:'Reduced',   c:'t-red'};
+STATUS_META[S_BELOW]   = {t:'Below 1%',  c:'t-bel'};
+
+function statusTag(st){
+  var m = STATUS_META[st];
+  if(!m) return '<span class="mut">—</span>';
+  return '<span class="tag '+m.c+'">'+m.t+'</span>';
+}
+// A NEW or BELOW_1PCT move is a bound, not a measurement: the holder's prior (or
+// current) stake sits somewhere under 1% and the filing does not say where.
+function isBounded(st){ return st===S_NEW || st===S_BELOW; }
+
+// Corporate-action factor for a ticker in a period. A bonus issue, split or rights
+// issue moves everyone's share count without anyone trading, so raw month-over-month
+// share counts are not comparable across such a month.
+function caOf(t, pi){
+  var row = D.ca_factor && D.ca_factor[pi];
+  return row ? (row[t]||1) : 1;
+}
+function caTag(f){
+  if(f===1) return '';
+  return '<span class="tag t-ca" title="Shares outstanding changed by a factor of '+
+         f.toFixed(2)+' this month (split, bonus or rights issue). The prior month has '+
+         'been rebased onto the current share count, so this figure reflects actual '+
+         'trading rather than the corporate action.">adj ×'+f.toFixed(2)+'</span>';
+}
+
+// ---------- indexes ----------
+var byInvestor = {}, byTicker = {};
+POS.forEach(function(p, idx){
+  (byInvestor[p.i] || (byInvestor[p.i]=[])).push(idx);
+  (byTicker[p.t]   || (byTicker[p.t]  =[])).push(idx);
+});
+
+var state = {
+  tab:'holders', pi:NP-1,
+  cls:'', lf:'', dom:'',
+  holder:null, ticker:null,
+  hq:'', tq:'',
+  dir:'acc', minSh:0, minPp:0.10, minStake:0,
+  sort:{},
+};
+
+// ---------- shared filters ----------
+function passFilter(p){
+  if(state.cls!=='' && p.c!==+state.cls) return false;
+  if(state.lf!=='' && p.lf!==state.lf) return false;
+  if(state.dom!=='' && p.d!==+state.dom) return false;
+  return true;
+}
+
+function sortRows(rows, key, defKey){
+  var s = state.sort[key] || {col:defKey, dir:-1};
+  rows.sort(function(a,b){
+    var x=a[s.col], y=b[s.col];
+    if(x==null && y==null) return 0;
+    if(x==null) return 1;          // nulls always sink
+    if(y==null) return -1;
+    if(typeof x==='string') return s.dir * x.localeCompare(y);
+    return s.dir * (x-y);
+  });
+  return s;
+}
+function th(label, col, tableKey, defKey, numeric){
+  var s = state.sort[tableKey] || {col:defKey, dir:-1};
+  var ind = s.col===col ? '<span class="ind">'+(s.dir<0?'▼':'▲')+'</span>' : '';
+  return '<th class="'+(numeric?'num':'')+'" data-sort="'+col+'" data-table="'+tableKey+'">'+
+         esc(label)+ind+'</th>';
+}
+
+// ---------- header ----------
+document.getElementById('hdr-range').textContent =
+  PER.length ? PER[0].label + ' – ' + PER[NP-1].label + '  ·  '
+             + DIM.tickers.length + ' companies  ·  '
+             + DIM.investors.length.toLocaleString('en-US') + ' shareholders' : '';
+document.getElementById('hdr-meta').textContent =
+  'Source: ' + D.meta.source + '  ·  built ' + D.meta.generated_utc;
+
+var TABS = [
+  {k:'holders',  t:'Shareholders'},
+  {k:'company',  t:'Companies'},
+  {k:'screen',   t:'Accumulation / Distribution'},
+  {k:'quality',  t:'Data Quality'}
+];
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = TABS.map(function(t){
+    return '<button class="tab'+(state.tab===t.k?' on':'')+'" data-tab="'+t.k+'">'+t.t+'</button>';
+  }).join('');
+}
+
+// ---------- filter bar ----------
+function filterBar(extra){
+  var opts = function(arr, sel){
+    return arr.map(function(v,i){
+      return '<option value="'+i+'"'+(sel===String(i)?' selected':'')+'>'+esc(v)+'</option>';
+    }).join('');
+  };
+  var periodSel = PER.map(function(p,i){
+    return '<option value="'+i+'"'+(state.pi===i?' selected':'')+'>'+esc(p.label)+'</option>';
+  }).join('');
+  var cmp = state.pi>0 ? 'vs '+PER[state.pi-1].label : 'no prior month loaded';
+  return '<div class="bar">'+
+    '<div class="fld"><label>Month</label><select id="f-pi">'+periodSel+'</select></div>'+
+    '<div class="fld"><label>&nbsp;</label><span class="sub" style="padding-bottom:8px">'+esc(cmp)+'</span></div>'+
+    '<div class="fld"><label>Classification</label><select id="f-cls">'+
+      '<option value="">All</option>'+opts(DIM.classifications, state.cls)+'</select></div>'+
+    '<div class="fld"><label>Local / Foreign</label><select id="f-lf">'+
+      '<option value="">All</option>'+
+      '<option value="L"'+(state.lf==='L'?' selected':'')+'>Local</option>'+
+      '<option value="F"'+(state.lf==='F'?' selected':'')+'>Foreign</option></select></div>'+
+    '<div class="fld"><label>Domicile</label><select id="f-dom">'+
+      '<option value="">All</option>'+opts(DIM.domiciles, state.dom)+'</select></div>'+
+    (extra||'')+
+  '</div>';
+}
+
+// Only warn about holes BETWEEN loaded filings. History simply starting later than the
+// market does is not a gap, and flagging it would train you to ignore the banner that
+// actually matters.
+function gapNote(){
+  var gaps = D.meta.interior_gaps || [];
+  if(!gaps.length) return '';
+  return '<div class="note"><b>Gap in the series.</b> '+
+    gaps.map(function(g){
+      return esc(g.missing.join(', '))+' missing between '+esc(g.after)+' and '+esc(g.before);
+    }).join('; ')+
+    '. A change measured across that span covers more than one month of trading, so it is '+
+    'not comparable with a true month-over-month move. Nothing is interpolated, and no '+
+    'accumulation streak is carried across the gap.</div>';
+}
+
+// ================================================================= SHAREHOLDERS
+function viewHolders(){
+  var h = gapNote() + filterBar(
+    '<div class="fld" style="flex:1"><label>Search shareholder</label>'+
+    '<input type="search" id="f-hq" placeholder="e.g. SARATOGA, VICTORIA, BLACKROCK…" value="'+esc(state.hq)+'"></div>');
+
+  if(state.holder==null){
+    var q = state.hq.trim().toUpperCase();
+    if(q.length < 2){
+      h += '<div class="empty">Type at least two characters to find a shareholder.<br>'+
+           '<span style="font-size:12.5px">Search runs across all '+
+           DIM.investors.length.toLocaleString('en-US')+' holders disclosed at ≥1% in any company.</span></div>';
+      return h;
+    }
+    // Rank matches: prefix hits first, then by number of positions held.
+    var hits = [];
+    for(var i=0;i<DIM.investors.length;i++){
+      var n = DIM.investors[i].toUpperCase();
+      var at = n.indexOf(q);
+      if(at<0) continue;
+      var ps = byInvestor[i]||[];
+      hits.push({i:i, at:at, n:ps.length});
+    }
+    hits.sort(function(a,b){ return (a.at-b.at) || (b.n-a.n); });
+    h += '<div class="info">'+hits.length.toLocaleString('en-US')+' match'+(hits.length===1?'':'es')+
+         (hits.length>60?' · showing first 60':'')+'</div>';
+    h += '<div class="results">'+ hits.slice(0,60).map(function(x){
+      return '<div class="res-item" data-holder="'+x.i+'">'+
+             '<span class="r-n">'+esc(DIM.investors[x.i])+'</span>'+
+             '<span class="r-m">'+x.n+' position'+(x.n===1?'':'s')+'</span></div>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+  // ---- selected holder
+  var hi = state.holder;
+  var idxs = (byInvestor[hi]||[]).filter(function(k){ return passFilter(POS[k]); });
+  var pi = state.pi;
+
+  var rows = idxs.map(function(k){
+    var p = POS[k];
+    return {
+      _t:p.t,
+      ticker: DIM.tickers[p.t],
+      issuer: DIM.issuers[p.t],
+      prev: pi>0 ? p.sh[pi-1] : null,
+      cur:  p.sh[pi],
+      ds:   p.dsa[pi]!=null ? p.dsa[pi] : p.ds[pi],
+      raw:  p.ds[pi],
+      ca:   caOf(p.t, pi),
+      dp:   p.dp[pi],
+      pct:  p.pc[pi],
+      st:   p.st[pi],
+      sk:   p.sk[pi],
+      cl:   p.c>=0 ? DIM.classifications[p.c] : ''
+    };
+  }).filter(function(r){ return r.cur!=null || r.st===S_BELOW; });
+
+  var nAdd=0,nRed=0,nHold=0,nNew=0,nBel=0, netPp=0, totSh=0;
+  rows.forEach(function(r){
+    if(r.st===S_ADD)nAdd++; else if(r.st===S_REDUCE)nRed++;
+    else if(r.st===S_HOLD)nHold++; else if(r.st===S_NEW)nNew++;
+    else if(r.st===S_BELOW)nBel++;
+    if(r.dp!=null && !isBounded(r.st)) netPp += r.dp;
+    if(r.cur!=null) totSh += r.cur;
+  });
+
+  var name = DIM.investors[hi];
+  var any = idxs.length ? POS[idxs[0]] : null;
+  h += '<div class="hd"><div>'+
+       '<h2>'+esc(name)+'</h2>'+
+       '<div class="h-m" style="margin-top:5px">'+
+         (any && any.c>=0 ? '<span class="pill">'+esc(DIM.classifications[any.c])+'</span>':'')+
+         (any && any.lf ? '<span class="pill">'+(any.lf==='L'?'Local':'Foreign')+'</span>':'')+
+         (any && any.d>=0 ? '<span class="pill">'+esc(DIM.domiciles[any.d])+'</span>':'')+
+       '</div></div>'+
+       '<button class="btn" id="clear-holder">← Back to search</button></div>';
+
+  h += '<div class="cards">'+
+    card('Positions', rows.length, 'companies held at ≥1%')+
+    card('Added', nAdd, 'in '+PER[pi].label, nAdd?'up':'')+
+    card('Reduced', nRed, 'in '+PER[pi].label, nRed?'down':'')+
+    card('Unchanged', nHold, 'in '+PER[pi].label)+
+    card('Net stake change', (netPp>0?'+':'')+netPp.toFixed(2)+' pp',
+         'sum across held names', cls(netPp))+
+  '</div>';
+
+  if(nNew||nBel){
+    h += '<div class="info">Threshold crossings this month: '+
+      (nNew? '<b>'+nNew+'</b> newly disclosed (crossed above 1%)':'')+
+      (nNew&&nBel?' · ':'')+
+      (nBel? '<b>'+nBel+'</b> dropped below the 1% disclosure threshold':'')+
+      '.</div>';
+  }
+
+  var TK='holders';
+  var s = sortRows(rows, TK, 'ds');
+  h += '<div class="scroll"><table><thead><tr>'+
+    th('Ticker','ticker',TK,'ds')+ th('Company','issuer',TK,'ds')+
+    th(PER[pi>0?pi-1:pi].label+' shares','prev',TK,'ds',1)+
+    th(PER[pi].label+' shares','cur',TK,'ds',1)+
+    th('Δ shares','ds',TK,'ds',1)+
+    th('Δ stake','dp',TK,'ds',1)+
+    th('Stake','pct',TK,'ds',1)+
+    th('Streak','sk',TK,'ds',1)+
+    '<th class="no-sort">Status</th>'+
+    '</tr></thead><tbody>'+
+    (rows.length? rows.map(function(r){
+      return '<tr>'+
+        '<td><a class="lnk" data-goticker="'+r._t+'">'+esc(r.ticker)+'</a></td>'+
+        '<td>'+esc(r.issuer)+'</td>'+
+        '<td class="num mut">'+fShares(r.prev)+'</td>'+
+        '<td class="num">'+fShares(r.cur)+'</td>'+
+        '<td class="num '+cls(r.ds)+'">'+fSignedShares(r.ds)+caTag(r.ca)+'</td>'+
+        '<td class="num '+cls(r.dp)+(isBounded(r.st)?' bound':'')+'">'+fSignedPp(r.dp,isBounded(r.st))+'</td>'+
+        '<td class="num">'+fPct(r.pct)+'</td>'+
+        '<td class="num">'+(r.sk>1? r.sk+' mo':'<span class="mut">—</span>')+'</td>'+
+        '<td>'+statusTag(r.st)+'</td>'+
+      '</tr>';
+    }).join('') : '<tr><td colspan="9" class="empty">No positions match the current filters.</td></tr>')+
+    '</tbody></table></div>';
+
+  h += boundLegend();
+  return h;
+}
+
+function card(k,v,n,c){
+  return '<div class="card"><div class="k">'+esc(k)+'</div>'+
+         '<div class="v '+(c||'')+'">'+esc(String(v))+'</div>'+
+         (n?'<div class="n">'+esc(n)+'</div>':'')+'</div>';
+}
+
+function boundLegend(){
+  return '<div class="legend">'+
+    '<b>Reading the threshold rows.</b> This filing lists only holders at or above 1%. '+
+    'A holder that disappears has fallen <em>below the 1% disclosure threshold</em> — '+
+    'that is not the same as selling out, since they may still hold up to 0.99%. '+
+    'Their Δ stake is shown as <code>≥</code> a bound (the provable minimum move), not a measurement, '+
+    'and Δ shares is left blank because the remaining position is unknown. '+
+    'The same applies in reverse to <code>New ≥1%</code>.'+
+  '</div>';
+}
+
+// ================================================================= COMPANIES
+function viewCompany(){
+  var h = gapNote() + filterBar(
+    '<div class="fld" style="flex:1"><label>Search company</label>'+
+    '<input type="search" id="f-tq" placeholder="Ticker or name, e.g. AADI, ASTRA, BANK…" value="'+esc(state.tq)+'"></div>');
+
+  if(state.ticker==null){
+    var q = state.tq.trim().toUpperCase();
+    var hits=[];
+    for(var i=0;i<DIM.tickers.length;i++){
+      var tk=DIM.tickers[i], nm=(DIM.issuers[i]||'').toUpperCase();
+      if(q && tk.indexOf(q)<0 && nm.indexOf(q)<0) continue;
+      hits.push(i);
+    }
+    h += '<div class="info">'+hits.length.toLocaleString('en-US')+' compan'+(hits.length===1?'y':'ies')+
+         (hits.length>80?' · showing first 80':'')+'</div>';
+    h += '<div class="results">'+ hits.slice(0,80).map(function(i){
+      var n=(byTicker[i]||[]).length;
+      return '<div class="res-item" data-ticker="'+i+'">'+
+        '<span class="r-n">'+esc(DIM.tickers[i])+' · <span style="font-weight:400">'+esc(DIM.issuers[i])+'</span></span>'+
+        '<span class="r-m">'+n+' holder'+(n===1?'':'s')+'</span></div>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+  var ti = state.ticker, pi = state.pi;
+  var idxs = (byTicker[ti]||[]).filter(function(k){ return passFilter(POS[k]); });
+  var rows = idxs.map(function(k){
+    var p=POS[k];
+    return {
+      _i:p.i,
+      investor: DIM.investors[p.i],
+      cl: p.c>=0 ? DIM.classifications[p.c] : '—',
+      lf: p.lf==='L'?'Local':(p.lf==='F'?'Foreign':'—'),
+      dom: p.d>=0 ? DIM.domiciles[p.d] : '—',
+      prev: pi>0 ? p.sh[pi-1] : null,
+      cur: p.sh[pi],
+      ds: p.dsa[pi]!=null ? p.dsa[pi] : p.ds[pi],
+      ca: caOf(p.t, pi),
+      dp:p.dp[pi], pct:p.pc[pi], st:p.st[pi], sk:p.sk[pi]
+    };
+  }).filter(function(r){ return r.cur!=null || r.st===S_BELOW; });
+
+  var disclosed = rows.reduce(function(a,r){ return a + (r.pct||0); },0);
+  var so = D.shares_out[pi] ? D.shares_out[pi][ti] : null;
+  var soPrev = pi>0 && D.shares_out[pi-1] ? D.shares_out[pi-1][ti] : null;
+  var soChg = (so && soPrev) ? (so-soPrev)/soPrev*100 : null;
+
+  h += '<div class="hd"><div><h2>'+esc(DIM.tickers[ti])+' · '+esc(DIM.issuers[ti])+'</h2>'+
+       '<div class="h-m" style="margin-top:5px">'+rows.length+' holders disclosed at ≥1% in '+esc(PER[pi].label)+'</div></div>'+
+       '<button class="btn" id="clear-ticker">← Back to search</button></div>';
+
+  h += '<div class="cards">'+
+    card('Disclosed ≥1%', disclosed.toFixed(2)+'%', 'sum of listed holders')+
+    card('Not disclosed', (100-disclosed).toFixed(2)+'%', 'holders under 1% + free float')+
+    card('Shares outstanding', so?so.toLocaleString('en-US'):'—', 'implied from stake ÷ shares')+
+    (soChg!=null ? card('Share count change',(soChg>0?'+':'')+soChg.toFixed(2)+'%',
+        Math.abs(soChg)>1?'corporate action likely':'stable', cls(soChg)) : '')+
+  '</div>';
+
+  if(soChg!=null && Math.abs(soChg)>1){
+    h += '<div class="note"><b>Shares outstanding moved '+(soChg>0?'+':'')+soChg.toFixed(2)+'%</b> '+
+      'between '+esc(PER[pi-1].label)+' and '+esc(PER[pi].label)+' — consistent with a split, '+
+      'bonus issue, rights issue or buyback. Every holder\'s raw share count moves with a '+
+      'corporate action even if they never traded, so the Δ shares column below is '+
+      '<b>split-adjusted</b>: '+esc(PER[pi-1].label)+' has been rebased onto the current '+
+      'share count. Raw month-to-month share counts are not comparable for this company.</div>';
+  }
+
+  var TK='company';
+  sortRows(rows, TK, 'cur');
+  h += '<div class="scroll"><table><thead><tr>'+
+    th('Shareholder','investor',TK,'cur')+ th('Classification','cl',TK,'cur')+
+    th('L/F','lf',TK,'cur')+ th('Domicile','dom',TK,'cur')+
+    th(PER[pi>0?pi-1:pi].label,'prev',TK,'cur',1)+
+    th(PER[pi].label,'cur',TK,'cur',1)+
+    th('Δ shares','ds',TK,'cur',1)+
+    th('Δ stake','dp',TK,'cur',1)+
+    th('Stake','pct',TK,'cur',1)+
+    '<th class="no-sort">Status</th></tr></thead><tbody>'+
+    (rows.length? rows.map(function(r){
+      return '<tr>'+
+        '<td><a class="lnk" data-goholder="'+r._i+'">'+esc(r.investor)+'</a></td>'+
+        '<td class="mut">'+esc(r.cl)+'</td><td class="mut">'+esc(r.lf)+'</td>'+
+        '<td class="mut">'+esc(r.dom)+'</td>'+
+        '<td class="num mut">'+fShares(r.prev)+'</td>'+
+        '<td class="num">'+fShares(r.cur)+'</td>'+
+        '<td class="num '+cls(r.ds)+'">'+fSignedShares(r.ds)+caTag(r.ca)+'</td>'+
+        '<td class="num '+cls(r.dp)+(isBounded(r.st)?' bound':'')+'">'+fSignedPp(r.dp,isBounded(r.st))+'</td>'+
+        '<td class="num">'+fPct(r.pct)+'</td>'+
+        '<td>'+statusTag(r.st)+'</td></tr>';
+    }).join('') : '<tr><td colspan="10" class="empty">No holders match the current filters.</td></tr>')+
+  '</tbody></table></div>';
+  h += boundLegend();
+  return h;
+}
+
+// ================================================================= SCREENER
+function viewScreen(){
+  var pi = state.pi;
+  var h = gapNote() + filterBar(
+    '<div class="fld"><label>Direction</label><div class="seg">'+
+      '<button class="btn'+(state.dir==='acc'?' on':'')+'" data-dir="acc">Accumulation</button>'+
+      '<button class="btn'+(state.dir==='dis'?' on':'')+'" data-dir="dis">Distribution</button>'+
+    '</div></div>'+
+    '<div class="fld"><label>Min Δ shares</label><input type="number" id="f-minsh" min="0" step="100000" value="'+state.minSh+'"></div>'+
+    '<div class="fld"><label>Min Δ stake (pp)</label><input type="number" id="f-minpp" min="0" step="0.05" value="'+state.minPp+'"></div>'+
+    '<div class="fld"><label>Min stake (%)</label><input type="number" id="f-minst" min="0" step="0.5" value="'+state.minStake+'"></div>');
+
+  if(pi===0){
+    h += '<div class="empty">'+esc(PER[0].label)+' is the earliest month loaded, so there is nothing to compare it against.<br>'+
+         '<span style="font-size:12.5px">Pick a later month, or add more filings to <code>data/raw/</code>.</span></div>';
+    return h;
+  }
+
+  var acc = state.dir==='acc';
+  var rows=[];
+  for(var k=0;k<POS.length;k++){
+    var p=POS[k];
+    if(!passFilter(p)) continue;
+    var st=p.st[pi];
+    if(acc  && !(st===S_ADD    || st===S_NEW))   continue;
+    if(!acc && !(st===S_REDUCE || st===S_BELOW)) continue;
+    // Rank on the split-adjusted change: a bonus issue would otherwise park a holder
+    // who never traded at the very top of the accumulation list.
+    var ds = p.dsa[pi]!=null ? p.dsa[pi] : p.ds[pi];
+    var dp=p.dp[pi], pct=p.pc[pi];
+    var stake = pct!=null ? pct : (p.pc[pi-1]||0);
+    if(state.minStake && stake < state.minStake) continue;
+    if(state.minSh && (ds==null || Math.abs(ds) < state.minSh)) continue;
+    if(state.minPp && (dp==null || Math.abs(dp) < state.minPp)) continue;
+    rows.push({
+      _i:p.i,_t:p.t,
+      investor:DIM.investors[p.i], ticker:DIM.tickers[p.t], issuer:DIM.issuers[p.t],
+      cl:p.c>=0?DIM.classifications[p.c]:'—',
+      lf:p.lf==='L'?'Local':(p.lf==='F'?'Foreign':'—'),
+      ds:ds, ca:caOf(p.t,pi), dp:dp, prevPct:p.pc[pi-1], pct:pct, st:st, sk:p.sk[pi],
+      absds: ds==null?-1:Math.abs(ds)
+    });
+  }
+
+  var TK='screen';
+  sortRows(rows, TK, 'absds');
+
+  h += '<div class="info"><b>'+rows.length.toLocaleString('en-US')+'</b> '+
+       (acc?'accumulating':'distributing')+' position'+(rows.length===1?'':'s')+
+       ' in '+esc(PER[pi].label)+' vs '+esc(PER[pi-1].label)+
+       (rows.length>300?' · showing top 300':'')+'</div>';
+
+  h += '<div class="scroll"><table><thead><tr>'+
+    th('Shareholder','investor',TK,'absds')+ th('Ticker','ticker',TK,'absds')+
+    th('Company','issuer',TK,'absds')+ th('Classification','cl',TK,'absds')+
+    th('L/F','lf',TK,'absds')+
+    th('Δ shares','absds',TK,'absds',1)+
+    th('Δ stake','dp',TK,'absds',1)+
+    th('Prev stake','prevPct',TK,'absds',1)+
+    th('Stake','pct',TK,'absds',1)+
+    th('Streak','sk',TK,'absds',1)+
+    '<th class="no-sort">Status</th></tr></thead><tbody>'+
+    (rows.length? rows.slice(0,300).map(function(r){
+      return '<tr>'+
+        '<td><a class="lnk" data-goholder="'+r._i+'">'+esc(r.investor)+'</a></td>'+
+        '<td><a class="lnk" data-goticker="'+r._t+'">'+esc(r.ticker)+'</a></td>'+
+        '<td class="mut">'+esc(r.issuer)+'</td>'+
+        '<td class="mut">'+esc(r.cl)+'</td><td class="mut">'+esc(r.lf)+'</td>'+
+        '<td class="num '+cls(r.ds)+'">'+fSignedShares(r.ds)+caTag(r.ca)+'</td>'+
+        '<td class="num '+cls(r.dp)+(isBounded(r.st)?' bound':'')+'">'+fSignedPp(r.dp,isBounded(r.st))+'</td>'+
+        '<td class="num mut">'+fPct(r.prevPct)+'</td>'+
+        '<td class="num">'+fPct(r.pct)+'</td>'+
+        '<td class="num">'+(r.sk>1? r.sk+' mo':'<span class="mut">—</span>')+'</td>'+
+        '<td>'+statusTag(r.st)+'</td></tr>';
+    }).join('') : '<tr><td colspan="11" class="empty">Nothing clears these thresholds. Try lowering the minimums.</td></tr>')+
+  '</tbody></table></div>';
+
+  h += '<div class="legend"><b>How to read this.</b> '+
+    'Δ shares is <b>split-adjusted</b>: where a company changed its share count that month '+
+    '(split, bonus or rights issue, marked <span class="tag t-ca">adj ×n</span>), the prior '+
+    'month is rebased onto the current share base so the figure reflects actual trading '+
+    'rather than the corporate action. Ranking uses the adjusted number. '+
+    'Accumulation is a holder increasing their share count month over month; distribution is the reverse. '+
+    '<code>Streak</code> counts consecutive months moving the same direction — with '+NP+' month'+(NP===1?'':'s')+
+    ' loaded it can only reach '+Math.max(1,NP-1)+', so it becomes meaningful once you add more filings. '+
+    'A streak never spans a missing month.'+
+  '</div>' + boundLegend();
+  return h;
+}
+
+// ================================================================= DATA QUALITY
+function viewQuality(){
+  var qa = D.meta.qa || {}, c = qa.counts || {}, files = qa.files || [];
+  var h = gapNote();
+
+  h += '<div class="info">History starts <b>'+esc(PER[0].label)+'</b>. Earlier filings are '+
+       'simply not loaded — drop them in <code>data/raw/</code> and rebuild to extend the '+
+       'series backwards. Comparisons only ever run between two loaded, adjacent months.</div>';
+
+  h += '<h3>Loaded filings</h3><div class="scroll"><table><thead><tr>'+
+    '<th class="no-sort">File</th><th class="no-sort">Period</th><th class="no-sort">As of</th>'+
+    '<th class="no-sort num">Rows</th><th class="no-sort num">Companies</th>'+
+    '<th class="no-sort">Coverage</th><th class="no-sort num">Checksum</th>'+
+    '<th class="no-sort num">Unparsed</th><th class="no-sort num">Repaired</th>'+
+    '</tr></thead><tbody>'+ files.map(function(f){
+      var pass = f.rows ? (100*f.checksum_pass/f.rows) : 0;
+      return '<tr><td>'+esc(f.file)+'</td><td>'+esc(f.period)+'</td><td class="mut">'+esc(f.date)+'</td>'+
+        '<td class="num">'+f.rows.toLocaleString('en-US')+'</td>'+
+        '<td class="num">'+f.tickers+'</td>'+
+        '<td class="mut">'+esc(f.first_ticker+' – '+f.last_ticker)+'</td>'+
+        '<td class="num '+(pass===100?'ok':'bad')+'">'+pass.toFixed(2)+'%</td>'+
+        '<td class="num '+(f.unparsed?'bad':'mut')+'">'+f.unparsed+'</td>'+
+        '<td class="num '+(f.repaired?'':'mut')+'">'+f.repaired+'</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  h += '<div class="info">Checksum verifies that <code>scripless + scrip = total</code> on every '+
+       'row — an arithmetic identity in the source, so it catches column misalignment directly.</div>';
+
+  h += '<h3>Integrity counters</h3><div class="qa-grid">'+
+    '<div class="panel">'+
+      kv('Positions tracked', (c.positions||0).toLocaleString('en-US'))+
+      kv('Unique shareholders', (c.unique_investors||0).toLocaleString('en-US'))+
+      kv('Companies', (c.tickers||0).toLocaleString('en-US'))+
+    '</div>'+
+    '<div class="panel">'+
+      kv('Checksum failures', c.checksum_failures||0, (c.checksum_failures?'bad':'ok'))+
+      kv('Unparsed rows', c.unparsed_rows||0, (c.unparsed_rows?'bad':'ok'))+
+      kv('Repaired rows', c.repaired_rows||0)+
+    '</div>'+
+    '<div class="panel">'+
+      kv('Blank classification', (c.blank_classification||0).toLocaleString('en-US'))+
+      kv('Unknown classification', c.possible_new_classification||0,
+         (c.possible_new_classification?'bad':'ok'))+
+      kv('Merged name variants', c.merged_name_variants||0)+
+    '</div>'+
+    '<div class="panel">'+
+      kv('Multi-row holders combined', c.aggregated_rows||0)+
+      kv('Corporate actions detected', c.corporate_actions||0)+
+      kv('Months loaded', (qa.files||[]).length)+
+    '</div>'+
+  '</div>';
+
+  var agg = qa.aggregated_rows||[];
+  if(agg.length){
+    h += '<h3>Holders reported on multiple rows in one filing <span class="sub">('+
+         (c.aggregated_rows||0)+')</span></h3>'+
+      '<div class="scroll"><table><thead><tr><th class="no-sort">Period</th>'+
+      '<th class="no-sort">Ticker</th><th class="no-sort">Shareholder</th>'+
+      '<th class="no-sort num">Combined stake</th></tr></thead><tbody>'+
+      agg.map(function(a){
+        return '<tr><td class="mut">'+esc(a.period)+'</td><td>'+esc(a.ticker)+'</td>'+
+          '<td>'+esc(a.investor)+'</td>'+
+          '<td class="num">'+(a.combined_pct!=null?a.combined_pct.toFixed(2)+'%':'—')+'</td></tr>';
+      }).join('')+'</tbody></table></div>'+
+      '<div class="legend">KSEI sometimes reports one holder across two rows in the same '+
+      'filing, splitting their scrip and scripless holdings. These are summed into a single '+
+      'position. Left unsummed they would overwrite each other — in Apr 2026 that turned a '+
+      'flat 89.00% holder of LPCK into an apparent jump from 3.50% to 89.00%, the single '+
+      'largest false accumulation signal in the dataset.</div>';
+  }
+
+  h += '<div class="legend">'+
+    '<b>Blank classification</b> is expected — KSEI reports no investor category for scrip held in '+
+    'special eBAE accounts (disclaimer note 5), around 3% of rows. '+
+    '<b>Repaired</b> rows are ones where the PDF text layer dropped a zero-valued scrip column; '+
+    'the total and stake are sound but the scrip/scripless split is recorded as unknown rather than guessed. '+
+    '<b>Unknown classification</b> should be zero — anything here means KSEI likely added a category '+
+    'that is currently being absorbed into shareholder names, and it needs adding to '+
+    '<code>scripts/classifications.json</code>.'+
+  '</div>';
+
+  var ren = qa.issuer_renames||[];
+  h += '<h3>Company renames <span class="sub">('+ren.length+')</span></h3>';
+  h += ren.length ? '<div class="scroll"><table><thead><tr>'+
+      '<th class="no-sort">Ticker</th><th class="no-sort">Previous name</th>'+
+      '<th class="no-sort">Current name</th><th class="no-sort">Detected</th></tr></thead><tbody>'+
+      ren.map(function(r){
+        return '<tr><td>'+esc(r.ticker)+'</td><td class="mut">'+esc(r.from)+'</td>'+
+          '<td>'+esc(r.to)+'</td><td class="mut">'+esc(r.period)+'</td></tr>';
+      }).join('')+'</tbody></table></div>'
+    : '<div class="info">None detected.</div>';
+  h += '<div class="info">Renames are real corporate actions, not parse errors. Positions are keyed '+
+       'on ticker, so a holding tracks correctly across a rename.</div>';
+
+  var mn = qa.merged_names_sample||[];
+  h += '<h3>Auto-merged shareholder names <span class="sub">(showing '+mn.length+
+       ' of '+(c.merged_name_variants||0)+')</span></h3>';
+  h += mn.length ? '<div class="scroll"><table><thead><tr>'+
+      '<th class="no-sort">Treated as one shareholder</th></tr></thead><tbody>'+
+      mn.map(function(m){
+        return '<tr><td>'+m.variants.map(function(v){
+          return '<span class="pill">'+esc(v)+'</span>'; }).join(' ')+'</td></tr>';
+      }).join('')+'</tbody></table></div>'
+    : '<div class="info">None.</div>';
+  h += '<div class="legend">Matching normalises punctuation, casing and corporate affixes '+
+       '(<code>PT</code>, <code>TBK</code>, <code>LTD</code>…) so word-order variants of one holder '+
+       'resolve together. It is deliberately conservative — no fuzzy matching — because merging two '+
+       'genuinely different holders is a worse error than leaving one split. Add manual overrides in '+
+       '<code>scripts/aliases.json</code>.</div>';
+
+  return h;
+}
+function kv(k,v,c){
+  return '<div class="kv"><span class="kk">'+esc(k)+'</span>'+
+         '<span class="vv '+(c||'')+'">'+esc(String(v))+'</span></div>';
+}
+
+// ================================================================= render / events
+function render(){
+  renderTabs();
+  var m = document.getElementById('main');
+  m.innerHTML = state.tab==='holders' ? viewHolders()
+              : state.tab==='company' ? viewCompany()
+              : state.tab==='screen'  ? viewScreen()
+              : viewQuality();
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-tab]');
+  if(t){ state.tab=t.getAttribute('data-tab'); render(); return; }
+
+  var h = e.target.closest('[data-holder]');
+  if(h){ state.holder = +h.getAttribute('data-holder'); render(); return; }
+
+  var tk = e.target.closest('[data-ticker]');
+  if(tk){ state.ticker = +tk.getAttribute('data-ticker'); render(); return; }
+
+  var gh = e.target.closest('[data-goholder]');
+  if(gh){ state.holder=+gh.getAttribute('data-goholder'); state.hq=''; state.tab='holders'; render(); return; }
+
+  var gt = e.target.closest('[data-goticker]');
+  if(gt){ state.ticker=+gt.getAttribute('data-goticker'); state.tq=''; state.tab='company'; render(); return; }
+
+  if(e.target.id==='clear-holder'){ state.holder=null; render(); return; }
+  if(e.target.id==='clear-ticker'){ state.ticker=null; render(); return; }
+
+  var d = e.target.closest('[data-dir]');
+  if(d){ state.dir=d.getAttribute('data-dir'); render(); return; }
+
+  var s = e.target.closest('th[data-sort]');
+  if(s){
+    var col=s.getAttribute('data-sort'), tab=s.getAttribute('data-table');
+    var cur=state.sort[tab];
+    state.sort[tab] = (cur && cur.col===col) ? {col:col,dir:-cur.dir} : {col:col,dir:-1};
+    render();
+  }
+});
+
+document.addEventListener('change', function(e){
+  var id=e.target.id;
+  if(id==='f-pi'){ state.pi=+e.target.value; render(); }
+  else if(id==='f-cls'){ state.cls=e.target.value; render(); }
+  else if(id==='f-lf'){ state.lf=e.target.value; render(); }
+  else if(id==='f-dom'){ state.dom=e.target.value; render(); }
+  else if(id==='f-minsh'){ state.minSh=+e.target.value||0; render(); }
+  else if(id==='f-minpp'){ state.minPp=+e.target.value||0; render(); }
+  else if(id==='f-minst'){ state.minStake=+e.target.value||0; render(); }
+});
+
+// Live search without losing focus or caret position on re-render.
+var searchTimer=null;
+document.addEventListener('input', function(e){
+  var id=e.target.id;
+  if(id!=='f-hq' && id!=='f-tq') return;
+  var val=e.target.value, caret=e.target.selectionStart;
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(function(){
+    if(id==='f-hq'){ state.hq=val; state.holder=null; }
+    else { state.tq=val; state.ticker=null; }
+    render();
+    var el=document.getElementById(id);
+    if(el){ el.focus(); try{ el.setSelectionRange(caret,caret); }catch(_){} }
+  }, 130);
+});
+
+render();
+})();
+</script>
+</body>
+</html>

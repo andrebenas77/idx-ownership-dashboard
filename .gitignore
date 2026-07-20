@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.streamlit/secrets.toml
+
+# Source PDFs are ~7 MB each. They are committed by default so the build is fully
+# reproducible from the repo alone. If the repo outgrows that (roughly 12+ months),
+# uncomment the line below and keep the filings elsewhere - data/processed/ is all the
+# dashboard actually needs to run.
+# data/raw/*.pdf

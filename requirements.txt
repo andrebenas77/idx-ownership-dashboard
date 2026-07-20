@@ -1,0 +1,5 @@
+# Pipeline (scripts/build_data.py) needs only this:
+pypdf>=5.0
+
+# Optional - only for streamlit_app.py. The HTML dashboard needs nothing.
+streamlit>=1.30

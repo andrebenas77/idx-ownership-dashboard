@@ -1,0 +1,1682 @@
+{
+  "generated_utc": "2026-07-20T08:14:13Z",
+  "files": [
+    {
+      "file": "Apr-26-1% Own.pdf",
+      "period": "2026-04",
+      "date": "2026-04-30",
+      "schema": "current",
+      "rows": 7172,
+      "unparsed": 0,
+      "repaired": 1,
+      "tickers": 956,
+      "first_ticker": "AADI",
+      "last_ticker": "ZYRX",
+      "checksum_pass": 7172,
+      "checksum_fail": 0,
+      "issuer_warnings": 4
+    },
+    {
+      "file": "May-26-1% Own.pdf",
+      "period": "2026-05",
+      "date": "2026-05-29",
+      "schema": "current",
+      "rows": 7161,
+      "unparsed": 0,
+      "repaired": 0,
+      "tickers": 956,
+      "first_ticker": "AADI",
+      "last_ticker": "ZYRX",
+      "checksum_pass": 7161,
+      "checksum_fail": 0,
+      "issuer_warnings": 4
+    }
+  ],
+  "interior_gaps": [],
+  "history_starts": "2026-04",
+  "counts": {
+    "positions": 7414,
+    "unique_investors": 5221,
+    "tickers": 956,
+    "unparsed_rows": 0,
+    "repaired_rows": 1,
+    "checksum_failures": 0,
+    "blank_classification": 364,
+    "possible_new_classification": 5,
+    "issuer_renames": 4,
+    "merged_name_variants": 137,
+    "issuer_prefix_misses": 0,
+    "aggregated_rows": 8,
+    "corporate_actions": 3
+  },
+  "_note_blank_classification": "Expected. KSEI reports no investor classification for scrip held in special eBAE accounts (disclaimer note 5). Roughly 3% of rows. No action.",
+  "_note_possible_new_classification": "ACTION NEEDED if non-empty. The token before the L/F marker is Title Case, which is how KSEI writes classifications - so this is probably a new category being absorbed into the investor name. Add it to scripts/classifications.json and rebuild.",
+  "_note_aggregated_rows": "One holder reported on multiple rows within a single filing (KSEI sometimes splits a holder's scrip and scripless holdings). These are summed into one position; without that they would overwrite each other and fabricate a month-over-month jump.",
+  "issuer_renames": [
+    {
+      "ticker": "KPIG",
+      "from": "MNC LAND Tbk",
+      "to": "MNC TOURISM INDONESIA Tbk",
+      "period": "2026-05"
+    },
+    {
+      "ticker": "LPPF",
+      "from": "MATAHARI DEPARTMENT STORE Tbk",
+      "to": "MDS RETAILING Tbk",
+      "period": "2026-05"
+    },
+    {
+      "ticker": "MORA",
+      "from": "MORA TELEMATIKA INDONESIA Tbk",
+      "to": "EKAMAS MORA REPUBLIK Tbk",
+      "period": "2026-05"
+    },
+    {
+      "ticker": "NATO",
+      "from": "SURYA PERMATA ANDALAN Tbk",
+      "to": "OLYMPUS STRATEGIC INDONESIA Tbk",
+      "period": "2026-05"
+    }
+  ],
+  "aggregated_rows": [
+    {
+      "period": "2026-04",
+      "ticker": "BVIC",
+      "investor": "Louise Li",
+      "combined_pct": 3.15
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BVIC",
+      "investor": "PT. Victoria Investama Tbk",
+      "combined_pct": 60.16
+    },
+    {
+      "period": "2026-04",
+      "ticker": "INRU",
+      "investor": "Diamond Flow Consultants Limited",
+      "combined_pct": 2.06
+    },
+    {
+      "period": "2026-04",
+      "ticker": "LPCK",
+      "investor": "KEMUNING SATIATAMA, PT",
+      "combined_pct": 89.0
+    },
+    {
+      "period": "2026-04",
+      "ticker": "MAYA",
+      "investor": "MAYAPADA KARUNIA PT",
+      "combined_pct": 24.17
+    },
+    {
+      "period": "2026-04",
+      "ticker": "RALS",
+      "investor": "PT RAMAYANA MAKMURSENTOSA",
+      "combined_pct": 58.75
+    },
+    {
+      "period": "2026-04",
+      "ticker": "WGSH",
+      "investor": "WALDEN GLOBAL SERVICES",
+      "combined_pct": 38.52
+    },
+    {
+      "period": "2026-05",
+      "ticker": "WGSH",
+      "investor": "WALDEN GLOBAL SERVICES PTE LTD",
+      "combined_pct": 38.28
+    }
+  ],
+  "merged_names": [
+    {
+      "key": "ADI PRATAMA NUSANTARA",
+      "variants": [
+        "PT ADI PRATAMA NUSANTARA",
+        "PT. ADI PRATAMA NUSANTARA"
+      ]
+    },
+    {
+      "key": "ADITHANA KARYA SENTOSA",
+      "variants": [
+        "PT. ADITHANA KARYA SENTOSA",
+        "PT ADITHANA KARYA SENTOSA"
+      ]
+    },
+    {
+      "key": "AFDA EKSELENSI LINTAS DUNIA",
+      "variants": [
+        "AFDA EKSELENSI LINTAS DUNIA PT",
+        "PT. AFDA EKSELENSI LINTAS DUNIA"
+      ]
+    },
+    {
+      "key": "AGUNG SEDAYU",
+      "variants": [
+        "PT Agung Sedayu",
+        "AGUNG SEDAYU, PT"
+      ]
+    },
+    {
+      "key": "AJB BUMI PUTERA 1912",
+      "variants": [
+        "AJB BUMI PUTERA 1912",
+        "PT AJB BUMI PUTERA 1912"
+      ]
+    },
+    {
+      "key": "AJB BUMIPUTERA 1912",
+      "variants": [
+        "AJB BUMIPUTERA 1912",
+        "PT AJB BUMIPUTERA 1912"
+      ]
+    },
+    {
+      "key": "ALANA CIPTA SELARAS",
+      "variants": [
+        "PT. Alana Cipta Selaras",
+        "PT. ALANA CIPTA SELARAS"
+      ]
+    },
+    {
+      "key": "ALDIRACITA SEKURITAS INDONESIA",
+      "variants": [
+        "PT ALDIRACITA SEKURITAS INDONESIA",
+        "PT PT ALDIRACITA SEKURITAS INDONESIA"
+      ]
+    },
+    {
+      "key": "AMAN DHITYA INVESTAMA",
+      "variants": [
+        "AMAN DHITYA INVESTAMA, PT",
+        "PT. AMAN DHITYA INVESTAMA"
+      ]
+    },
+    {
+      "key": "AMANDA CIPTA PERSADA",
+      "variants": [
+        "AMANDA CIPTA PERSADA, PT",
+        "PT AMANDA CIPTA PERSADA, PT"
+      ]
+    },
+    {
+      "key": "ANAK GUNUNG SENTOSA",
+      "variants": [
+        "PT ANAK GUNUNG SENTOSA",
+        "ANAK GUNUNG SENTOSA PT"
+      ]
+    },
+    {
+      "key": "ANGGUN MILLING ESAJAYA",
+      "variants": [
+        "PT ANGGUN MILLING ESAJAYA",
+        "PT. ANGGUN MILLING ESAJAYA"
+      ]
+    },
+    {
+      "key": "ARGO MANUNGGAL LAND DEVELOPMENT",
+      "variants": [
+        "ARGO MANUNGGAL LAND DEVELOPMENT",
+        "PT ARGO MANUNGGAL LAND DEVELOPMENT"
+      ]
+    },
+    {
+      "key": "ARIMA KARYA PERSADA",
+      "variants": [
+        "PT ARIMA KARYA PERSADA",
+        "PT. Arima Karya Persada"
+      ]
+    },
+    {
+      "key": "ARTHA GRAHA NETWORK",
+      "variants": [
+        "PT. Artha Graha Network",
+        "PT ARTHA GRAHA NETWORK"
+      ]
+    },
+    {
+      "key": "ARTHA PERDANA INVESTAMA",
+      "variants": [
+        "PT ARTHA PERDANA INVESTAMA",
+        "Artha Perdana Investama, PT"
+      ]
+    },
+    {
+      "key": "ASIA KULINER SEJAHTERA",
+      "variants": [
+        "ASIA KULINER SEJAHTERA, PT",
+        "PT. Asia Kuliner Sejahtera"
+      ]
+    },
+    {
+      "key": "ASURANSI JIWA IFG",
+      "variants": [
+        "PT. ASURANSI JIWA IFG",
+        "PT PT. ASURANSI JIWA IFG"
+      ]
+    },
+    {
+      "key": "ASURANSI PURNA ARTANUGRAHA",
+      "variants": [
+        "PT ASURANSI PURNA ARTANUGRAHA",
+        "PT.ASURANSI PURNA ARTANUGRAHA"
+      ]
+    },
+    {
+      "key": "ASURANSI SIMAS JIWA",
+      "variants": [
+        "ASURANSI SIMAS JIWA",
+        "PT ASURANSI SIMAS JIWA"
+      ]
+    },
+    {
+      "key": "BANK JULIUS BAER AND",
+      "variants": [
+        "BANK JULIUS BAER & CO. LTD",
+        "BANK JULIUS BAER AND CO LTD"
+      ]
+    },
+    {
+      "key": "BANK RAKYAT INDONESIA",
+      "variants": [
+        "PT BANK RAKYAT INDONESIA (PERSERO), TBK",
+        "BANK RAKYAT INDONESIA PT"
+      ]
+    },
+    {
+      "key": "BARA MAKMUR ABADI",
+      "variants": [
+        "BARA MAKMUR ABADI, PT",
+        "PT Bara Makmur Abadi"
+      ]
+    },
+    {
+      "key": "BARA SEJAHTERA SUKSES",
+      "variants": [
+        "PT BARA SEJAHTERA SUKSES",
+        "PT. BARA SEJAHTERA SUKSES"
+      ]
+    },
+    {
+      "key": "BARITO PACIFIC",
+      "variants": [
+        "BARITO PACIFIC TBK",
+        "PT Barito Pacific Tbk"
+      ]
+    },
+    {
+      "key": "BERKSHIRE MULTI INVESTAMA",
+      "variants": [
+        "PT BERKSHIRE MULTI INVESTAMA",
+        "PT. BERKSHIRE MULTI INVESTAMA"
+      ]
+    },
+    {
+      "key": "BINA YATRA SENTOSA",
+      "variants": [
+        "PT BINA YATRA SENTOSA",
+        "PT. Bina Yatra Sentosa"
+      ]
+    },
+    {
+      "key": "BINTANG BAJA HITAM",
+      "variants": [
+        "PT. Bintang Baja Hitam",
+        "PT. BINTANG BAJA HITAM"
+      ]
+    },
+    {
+      "key": "BIO MAJESTY",
+      "variants": [
+        "BIO MAJESTY PTE. LTD",
+        "BIO MAJESTY PTE LTD"
+      ]
+    },
+    {
+      "key": "BORNEO PRIMA",
+      "variants": [
+        "BORNEO PRIMA PTE LTD",
+        "BORNEO PRIMA PTE.LTD"
+      ]
+    },
+    {
+      "key": "BUMI PERKASA PERMAI",
+      "variants": [
+        "PT BUMI PERKASA PERMAI",
+        "PT. BUMI PERKASA PERMAI"
+      ]
+    },
+    {
+      "key": "BUMI SERPONG DAMAI",
+      "variants": [
+        "PT. BUMI SERPONG DAMAI Tbk",
+        "BUMI SERPONG DAMAI TBK PT"
+      ]
+    },
+    {
+      "key": "BUNDAMEDIK",
+      "variants": [
+        "BUNDAMEDIK TBK, PT",
+        "PT BUNDAMEDIK"
+      ]
+    },
+    {
+      "key": "CAPITAL GLOBAL INVESTAMA",
+      "variants": [
+        "PT. CAPITAL GLOBAL INVESTAMA",
+        "PT CAPITAL GLOBAL INVESTAMA"
+      ]
+    },
+    {
+      "key": "CGS INTERNATIONAL SECURITIES SINGAPORE",
+      "variants": [
+        "CGS INTERNATIONAL SECURITIES SINGAPORE PTE LTD",
+        "PT CGS INTERNATIONAL SECURITIES SINGAPORE PTE LTD"
+      ]
+    },
+    {
+      "key": "CIPUTRA CORPORA",
+      "variants": [
+        "CIPUTRA CORPORA PT",
+        "CIPUTRA CORPORA. PT"
+      ]
+    },
+    {
+      "key": "CREDIT SUISSE SEC EUROPE 94644000",
+      "variants": [
+        "CREDIT SUISSE SEC (EUROPE) LIMITED-94644000",
+        "PT CREDIT SUISSE SEC (EUROPE) LIMITED-94644000"
+      ]
+    },
+    {
+      "key": "DANA PENSIUN PERTAMINA",
+      "variants": [
+        "DANA PENSIUN PERTAMINA",
+        "PT DANA PENSIUN PERTAMINA"
+      ]
+    },
+    {
+      "key": "DANATAMA KAPITAL INVESTAMA",
+      "variants": [
+        "PT. DANATAMA KAPITAL INVESTAMA",
+        "PT DANATAMA KAPITAL INVESTAMA"
+      ]
+    },
+    {
+      "key": "DAYA ADICIPTA MUSTIKA",
+      "variants": [
+        "DAYA ADICIPTA MUSTIKA",
+        "PT. DAYA ADICIPTA MUSTIKA",
+        "DAYA ADICIPTA MUSTIKA PT"
+      ]
+    },
+    {
+      "key": "DIAMOND FLOW CONSULTANTS",
+      "variants": [
+        "Diamond Flow Consultants Limited",
+        "DIAMOND FLOW CONSULTANTS LIMITED"
+      ]
+    },
+    {
+      "key": "ELANG MAHKOTA TEKNOLOGI",
+      "variants": [
+        "PT ELANG MAHKOTA TEKNOLOGI TBK",
+        "ELANG MAHKOTA TEKNOLOGI TBK, PT"
+      ]
+    },
+    {
+      "key": "FORTUNA WIJAYA GLOBAL",
+      "variants": [
+        "FORTUNA WIJAYA GLOBAL, PT",
+        "PT FORTUNA WIJAYA GLOBAL"
+      ]
+    },
+    {
+      "key": "GARAM VENTURA INDONESIA",
+      "variants": [
+        "PT GARAM VENTURA INDONESIA",
+        "GARAM VENTURA INDONESIA PT"
+      ]
+    },
+    {
+      "key": "GARUDA INDONESIA",
+      "variants": [
+        "GARUDA INDONESIA (PERSERO) TBK",
+        "GARUDA INDONESIA (PERSERO) TBK, PT"
+      ]
+    },
+    {
+      "key": "GARUDAFOOD PUTRA PUTRI JAYA",
+      "variants": [
+        "GARUDAFOOD PUTRA PUTRI JAYA TBK, PT",
+        "PT. GARUDAFOOD PUTRA PUTRI JAYA TBK"
+      ]
+    },
+    {
+      "key": "GOLDEN SPICE",
+      "variants": [
+        "PT.GOLDEN SPICE",
+        "PT GOLDEN SPICE"
+      ]
+    },
+    {
+      "key": "GOLDFIVE INVESTMENT CAPITAL",
+      "variants": [
+        "PT GOLDFIVE INVESTMENT CAPITAL",
+        "GOLDFIVE INVESTMENT CAPITAL PTE. LTD"
+      ]
+    },
+    {
+      "key": "GOTO GOJEK TOKOPEDIA",
+      "variants": [
+        "PT GOTO GOJEK TOKOPEDIA TBK",
+        "GOTO GOJEK TOKOPEDIA TBK, PT"
+      ]
+    },
+    {
+      "key": "GRAND LEGACY INTERNATIONAL",
+      "variants": [
+        "Grand Legacy International Limited",
+        "GRAND LEGACY INTERNATIONAL LIMITED"
+      ]
+    },
+    {
+      "key": "HAIKAL BAHARSHA",
+      "variants": [
+        "HAIKAL BAHARSHA",
+        "Haikal Baharsha"
+      ]
+    },
+    {
+      "key": "HANWHA GENERAL INSURANCE",
+      "variants": [
+        "HANWHA GENERAL INSURANCE CO.,LTD",
+        "HANWHA GENERAL INSURANCE CO LTD"
+      ]
+    },
+    {
+      "key": "HIKMAT SUKSES SEJAHTERA",
+      "variants": [
+        "PT HIKMAT SUKSES SEJAHTERA",
+        "PT. HIKMAT SUKSES SEJAHTERA"
+      ]
+    },
+    {
+      "key": "HP CAPITAL RESOURCES",
+      "variants": [
+        "HP CAPITAL RESOURCES",
+        "HP CAPITAL RESOURCES, PT"
+      ]
+    },
+    {
+      "key": "INDOLIFE PENSIONTAMA",
+      "variants": [
+        "PT. INDOLIFE PENSIONTAMA",
+        "PT Indolife Pensiontama"
+      ]
+    },
+    {
+      "key": "INTERVENTURES CAPITAL",
+      "variants": [
+        "INTERVENTURES CAPITAL PTE. LTD",
+        "PT INTERVENTURES CAPITAL PTE. LTD"
+      ]
+    },
+    {
+      "key": "INVESTINDO JAYA ANUGERAH",
+      "variants": [
+        "PT INVESTINDO JAYA ANUGERAH",
+        "PT. INVESTINDO JAYA ANUGERAH"
+      ]
+    },
+    {
+      "key": "JABAR UTAMA WOOD INDUSTRY",
+      "variants": [
+        "JABAR UTAMA WOOD INDUSTRY PT",
+        "PT. JABAR UTAMA WOOD INDUSTRY"
+      ]
+    },
+    {
+      "key": "JAKSA AGUNG MUDA BIDANG TINDAK PIDANA KHUSUS KEJAKSAAN REPUBLIK INDONESIA KEJAKSAAN REPUBLIK INDONESIA",
+      "variants": [
+        "JAKSA AGUNG MUDA BIDANG TINDAK PIDANA KHUSUS KEJAKSAAN REPUBLIK INDONESIA KEJAKSAAN REPUBLIK INDONESIA",
+        "PT JAKSA AGUNG MUDA BIDANG TINDAK PIDANA KHUSUS KEJAKSAAN REPUBLIK INDONESIA KEJAKSAAN REPUBLIK INDONESIA"
+      ]
+    },
+    {
+      "key": "JAMES SIGIT CHANDRA",
+      "variants": [
+        "JAMES SIGIT CHANDRA",
+        "james sigit chandra"
+      ]
+    },
+    {
+      "key": "JAPFA",
+      "variants": [
+        "JAPFA LTD",
+        "JAPFA PTE LTD"
+      ]
+    },
+    {
+      "key": "JAYA RAYA UTAMA",
+      "variants": [
+        "PT JAYA RAYA UTAMA",
+        "JAYA RAYA UTAMA, PT"
+      ]
+    },
+    {
+      "key": "JEMBO CABLE",
+      "variants": [
+        "PT JEMBO CABLE COMPANY TBK",
+        "JEMBO CABLE COMPANY TBK, PT"
+      ]
+    },
+    {
+      "key": "JINSHENG MINING",
+      "variants": [
+        "PT. JINSHENG MINING",
+        "PT JINSHENG MINING"
+      ]
+    },
+    {
+      "key": "KAIROS EKSPRES INTERNASIONAL",
+      "variants": [
+        "KAIROS EKSPRES INTERNASIONAL PT",
+        "PT KAIROS EKSPRES INTERNASIONAL"
+      ]
+    },
+    {
+      "key": "KANAWA RIZKI INVESTAMA",
+      "variants": [
+        "PT KANAWA RIZKI INVESTAMA",
+        "KANAWA RIZKI INVESTAMA PT"
+      ]
+    },
+    {
+      "key": "KENDILO",
+      "variants": [
+        "Kendilo Pte Ltd",
+        "KENDILO PTE. LTD"
+      ]
+    },
+    {
+      "key": "KIAN MEGAH INVESTAMA",
+      "variants": [
+        "PT KIAN MEGAH INVESTAMA",
+        "KIAN MEGAH INVESTAMA, PT"
+      ]
+    },
+    {
+      "key": "KINO INVESTINDO",
+      "variants": [
+        "PT KINO INVESTINDO",
+        "PT. KINO INVESTINDO"
+      ]
+    },
+    {
+      "key": "LANCAR DISTRINDO",
+      "variants": [
+        "PT LANCAR DISTRINDO",
+        "PT PT LANCAR DISTRINDO"
+      ]
+    },
+    {
+      "key": "LIMA PALING UTAMA",
+      "variants": [
+        "PT. LIMA PALING UTAMA",
+        "PT LIMA PALING UTAMA"
+      ]
+    },
+    {
+      "key": "LION TRUST SINGAPORE",
+      "variants": [
+        "LION TRUST (SINGAPORE) LIMITED",
+        "Lion Trust (Singapore) Limited"
+      ]
+    },
+    {
+      "key": "LOUISE LI",
+      "variants": [
+        "LOUISE LI",
+        "Louise Li"
+      ]
+    },
+    {
+      "key": "LUCKY RIYADI",
+      "variants": [
+        "Lucky Riyadi",
+        "LUCKY RIYADI"
+      ]
+    },
+    {
+      "key": "MAHAKA MEDIA",
+      "variants": [
+        "MAHAKA MEDIA TBK, PT",
+        "PT. MAHAKA MEDIA TBK"
+      ]
+    },
+    {
+      "key": "MAJUKARYA MANDIRI INDONESIA",
+      "variants": [
+        "MAJUKARYA MANDIRI INDONESIA, PT",
+        "PT MAJUKARYA MANDIRI INDONESIA"
+      ]
+    },
+    {
+      "key": "MANDIRI INVESTAMA SEJATI",
+      "variants": [
+        "MANDIRI INVESTAMA SEJATI",
+        "PT. MANDIRI INVESTAMA SEJATI"
+      ]
+    },
+    {
+      "key": "MANUNGGAL PRIME DEVELOPMENT",
+      "variants": [
+        "MANUNGGAL PRIME DEVELOPMENT,PT",
+        "PT. MANUNGGAL PRIME DEVELOPMENT"
+      ]
+    },
+    {
+      "key": "MAYAPADA KARUNIA",
+      "variants": [
+        "MAYAPADA KARUNIA PT",
+        "MAYAPADA KARUNIA CORPORATION PT"
+      ]
+    },
+    {
+      "key": "MAYBANK SECURITIES",
+      "variants": [
+        "MAYBANK SECURITIES PTE. LTD",
+        "MAYBANK SECURITIES PTE LTD"
+      ]
+    },
+    {
+      "key": "MEKA EPTA INTERNATIONAL",
+      "variants": [
+        "PT MEKA EPTA INTERNATIONAL",
+        "PT. MEKA EPTA INTERNATIONAL"
+      ]
+    },
+    {
+      "key": "MERDEKA ENERGI NUSANTARA",
+      "variants": [
+        "PT. MERDEKA ENERGI NUSANTARA",
+        "MERDEKA ENERGI NUSANTARA, PT"
+      ]
+    },
+    {
+      "key": "MINNA PADI INVESTAMA SEKURITAS",
+      "variants": [
+        "PT MINNA PADI INVESTAMA SEKURITAS TBK",
+        "PT MINNA PADI INVESTAMA SEKURITAS Tbk"
+      ]
+    },
+    {
+      "key": "MIRAE ASSET SEKURITAS INDONESIA",
+      "variants": [
+        "PT MIRAE ASSET SEKURITAS INDONESIA",
+        "MIRAE ASSET SEKURITAS INDONESIA"
+      ]
+    },
+    {
+      "key": "MNC SEKURITAS",
+      "variants": [
+        "PT MNC Sekuritas",
+        "PT. MNC SEKURITAS"
+      ]
+    },
+    {
+      "key": "MULTI GARAM UTAMA",
+      "variants": [
+        "MULTI GARAM UTAMA, PT",
+        "MULTI GARAM UTAMA TBK PT"
+      ]
+    },
+    {
+      "key": "NEAT ACTION FINANCE",
+      "variants": [
+        "Neat Action Finance Limited",
+        "NEAT ACTION FINANCE LIMITED"
+      ]
+    },
+    {
+      "key": "NILA BANYU PERMAI",
+      "variants": [
+        "NILA BANYU PERMAI, PT",
+        "PT. Nila Banyu Permai"
+      ]
+    },
+    {
+      "key": "NUANSA KENCONO ABADI",
+      "variants": [
+        "NUANSA KENCONO ABADI PT",
+        "PT. NUANSA KENCONO ABADI"
+      ]
+    },
+    {
+      "key": "NUGRAHA KENCANA BHUMI",
+      "variants": [
+        "PT NUGRAHA KENCANA BHUMI",
+        "PT. NUGRAHA KENCANA BHUMI"
+      ]
+    },
+    {
+      "key": "PACIFIC INDOCORPORA INDONESIA",
+      "variants": [
+        "PT.Pacific Indocorpora Indonesia",
+        "PT PACIFIC INDOCORPORA INDONESIA"
+      ]
+    },
+    {
+      "key": "PAHALAMAS SEJAHTERA",
+      "variants": [
+        "PT. PAHALAMAS SEJAHTERA",
+        "PT. Pahalamas Sejahtera"
+      ]
+    },
+    {
+      "key": "PAKUWON ARTHANIAGA",
+      "variants": [
+        "PT PAKUWON ARTHANIAGA",
+        "PAKUWON ARTHANIAGA"
+      ]
+    },
+    {
+      "key": "PAN PACIFIC INVESTAMA",
+      "variants": [
+        "PAN PACIFIC INVESTAMA, PT",
+        "PT PAN PACIFIC INVESTAMA"
+      ]
+    },
+    {
+      "key": "PAPAN DAYA UTAMA",
+      "variants": [
+        "PAPAN DAYA UTAMA, PT",
+        "PT. PAPAN DAYA UTAMA"
+      ]
+    },
+    {
+      "key": "PARAMOUNT GLOBAL ENTERPRISES",
+      "variants": [
+        "Paramount Global Enterprises Limited",
+        "PARAMOUNT GLOBAL ENTERPRISES LIMITED"
+      ]
+    },
+    {
+      "key": "PEDAGANG ASET KRIPTO",
+      "variants": [
+        "PEDAGANG ASET KRIPTO PT",
+        "PT. PEDAGANG ASET KRIPTO"
+      ]
+    },
+    {
+      "key": "PEMBANGUNAN JAYA",
+      "variants": [
+        "PT. PEMBANGUNAN JAYA",
+        "PT PEMBANGUNAN JAYA"
+      ]
+    },
+    {
+      "key": "PENTA COSMOPOLITAN",
+      "variants": [
+        "PENTA COSMOPOLITAN CORPORATION PT",
+        "PT. PENTA COSMOPOLITAN"
+      ]
+    },
+    {
+      "key": "PERSADA ANUGERAH MAKMUR",
+      "variants": [
+        "PT PERSADA ANUGERAH MAKMUR",
+        "PERSADA ANUGERAH MAKMUR PT"
+      ]
+    },
+    {
+      "key": "PLATINUM BERKAH ABADI",
+      "variants": [
+        "PT PLATINUM BERKAH ABADI",
+        "PLATINUM BERKAH ABADI, PT"
+      ]
+    },
+    {
+      "key": "PUKUL RATA KANAN",
+      "variants": [
+        "PT PUKUL RATA KANAN",
+        "PUKUL RATA KANAN PT"
+      ]
+    },
+    {
+      "key": "RADIANT NUSA INVESTAMA",
+      "variants": [
+        "PT RADIANT NUSA INVESTAMA",
+        "Radiant Nusa Investama, PT"
+      ]
+    },
+    {
+      "key": "REIGNWOOD INTERNATIONAL INVESTMENT GROUP",
+      "variants": [
+        "Reignwood International Investment (Group) Company Limited",
+        "REIGNWOOD INTERNATIONAL INVESTMENT (GROUP) COMPANY LTD"
+      ]
+    },
+    {
+      "key": "REKSA DANA NARADA SAHAM INDONESIA",
+      "variants": [
+        "REKSA DANA NARADA SAHAM INDONESIA",
+        "PT REKSA DANA NARADA SAHAM INDONESIA"
+      ]
+    },
+    {
+      "key": "REKSA DANA OSO FLORES EQUITY FUND",
+      "variants": [
+        "REKSA DANA OSO FLORES EQUITY FUND",
+        "PT REKSA DANA OSO FLORES EQUITY FUND"
+      ]
+    },
+    {
+      "key": "SAIBATAMA INTERNASIONAL MANDIRI",
+      "variants": [
+        "PT. SAIBATAMA INTERNASIONAL MANDIRI",
+        "PT SAIBATAMA INTERNASIONAL MANDIRI"
+      ]
+    },
+    {
+      "key": "SARANA MEDITAMA METROPOLITAN",
+      "variants": [
+        "PT SARANA MEDITAMA METROPOLITAN TBK",
+        "SARANA MEDITAMA METROPOLITAN TBK PT"
+      ]
+    },
+    {
+      "key": "SARASWANTI UTAMA",
+      "variants": [
+        "PT. SARASWANTI UTAMA",
+        "PT SARASWANTI UTAMA"
+      ]
+    },
+    {
+      "key": "SAWIT INTI PERKASA",
+      "variants": [
+        "PT SAWIT INTI PERKASA",
+        "PT. SAWIT INTI PERKASA"
+      ]
+    },
+    {
+      "key": "SEJAHTERA BERSAMA TRIWIRA",
+      "variants": [
+        "PT Sejahtera Bersama Triwira",
+        "PT. Sejahtera Bersama Triwira"
+      ]
+    },
+    {
+      "key": "SIGMA MUTIARA",
+      "variants": [
+        "SIGMA MUTIARA, PT",
+        "PT SIGMA MUTIARA"
+      ]
+    },
+    {
+      "key": "STEEL PIPE INDUSTRY OF INDONESIA",
+      "variants": [
+        "PT. STEEL PIPE INDUSTRY OF INDONESIA Tbk",
+        "PT STEEL PIPE INDUSTRY OF INDONESIA TBK"
+      ]
+    },
+    {
+      "key": "SUGIANTO KUSUMA",
+      "variants": [
+        "Sugianto Kusuma",
+        "SUGIANTO KUSUMA"
+      ]
+    },
+    {
+      "key": "SUNSONINDO TEXTILE INVESTAMA",
+      "variants": [
+        "PT SUNSONINDO TEXTILE INVESTAMA",
+        "SUNSONINDO TEXTILE INVESTAMA, PT"
+      ]
+    },
+    {
+      "key": "SUPER CAPITAL INDONESIA",
+      "variants": [
+        "SUPER CAPITAL INDONESIA, PT",
+        "PT SUPER CAPITAL INDONESIA"
+      ]
+    },
+    {
+      "key": "SURAPON BERKAH MAKMUR",
+      "variants": [
+        "PT SURAPON BERKAH MAKMUR",
+        "PT. SURAPON BERKAH MAKMUR"
+      ]
+    },
+    {
+      "key": "SURYA MEGA INVESTINDO",
+      "variants": [
+        "PT SURYA MEGA INVESTINDO",
+        "PT. SURYA MEGA INVESTINDO"
+      ]
+    },
+    {
+      "key": "SURYAPARAMITRA ABADI",
+      "variants": [
+        "PT SURYAPARAMITRA ABADI",
+        "SURYAPARAMITRA ABADI"
+      ]
+    },
+    {
+      "key": "SURYASENTRA GEMILANG SENTOSA",
+      "variants": [
+        "SURYASENTRA GEMILANG SENTOSA PT",
+        "PT SURYASENTRA GEMILANG SENTOSA"
+      ]
+    },
+    {
+      "key": "TASPEN",
+      "variants": [
+        "TASPEN",
+        "PT TASPEN (PERSERO)"
+      ]
+    },
+    {
+      "key": "TEBAR JALA KORPORA",
+      "variants": [
+        "PT. Tebar Jala Korpora",
+        "TEBAR JALA KORPORA PT"
+      ]
+    },
+    {
+      "key": "TIMUR SUBUR",
+      "variants": [
+        "PT. TIMUR SUBUR",
+        "PT.TIMUR SUBUR"
+      ]
+    },
+    {
+      "key": "TIRTA ORISA YASA",
+      "variants": [
+        "PT TIRTA ORISA YASA",
+        "TIRTA ORISA YASA"
+      ]
+    },
+    {
+      "key": "TOWER BERSAMA INFRASTRUCTURE",
+      "variants": [
+        "TOWER BERSAMA INFRASTRUCTURE, TBK, PT",
+        "PT TOWER BERSAMA INFRASTRUCTURE, TBK, PT"
+      ]
+    },
+    {
+      "key": "TRIMEGAH SEKURITAS INDONESIA",
+      "variants": [
+        "PT TRIMEGAH SEKURITAS INDONESIA TBK",
+        "PT PT TRIMEGAH SEKURITAS INDONESIA TBK"
+      ]
+    },
+    {
+      "key": "TUNAS BAHTERA HARUM",
+      "variants": [
+        "PT TUNAS BAHTERA HARUM",
+        "TUNAS BAHTERA HARUM, PT"
+      ]
+    },
+    {
+      "key": "UNION SAMPOERNA",
+      "variants": [
+        "UNION SAMPOERNA",
+        "UNION SAMPOERNA PT"
+      ]
+    },
+    {
+      "key": "UNITY RISE",
+      "variants": [
+        "UNITY RISE LIMITED",
+        "PT UNITY RISE LIMITED"
+      ]
+    },
+    {
+      "key": "VEE FORTUNE",
+      "variants": [
+        "VEE FORTUNE PTE. LTD",
+        "VEE FORTUNE PTE LTD"
+      ]
+    },
+    {
+      "key": "VICTORIA INVESTAMA",
+      "variants": [
+        "PT. Victoria Investama Tbk",
+        "PT. VICTORIA INVESTAMA Tbk",
+        "VICTORIA INVESTAMA TBK"
+      ]
+    },
+    {
+      "key": "WALDEN GLOBAL SERVICES",
+      "variants": [
+        "WALDEN GLOBAL SERVICES PTE LTD",
+        "WALDEN GLOBAL SERVICES"
+      ]
+    },
+    {
+      "key": "WIJAYA KUSUMA INVESTASI",
+      "variants": [
+        "WIJAYA KUSUMA INVESTASI PT",
+        "Wijaya Kusuma Investasi, PT"
+      ]
+    },
+    {
+      "key": "WILLY",
+      "variants": [
+        "Willy",
+        "WILLY"
+      ]
+    },
+    {
+      "key": "WING HARVEST",
+      "variants": [
+        "WING HARVEST LIMITED",
+        "PT WING HARVEST LIMITED"
+      ]
+    },
+    {
+      "key": "WINGS SURYA",
+      "variants": [
+        "PT WINGS SURYA",
+        "PT Wings Surya"
+      ]
+    },
+    {
+      "key": "ZED UTAMA PERSADA",
+      "variants": [
+        "ZED UTAMA PERSADA, PT",
+        "PT. ZED UTAMA PERSADA"
+      ]
+    }
+  ],
+  "possible_new_classification": [
+    {
+      "period": "2026-04",
+      "ticker": "PLAS",
+      "segment": "PT Tunas Persada Cemerlangl L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "UNIT",
+      "segment": "PT. Suge Talesta Guna L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "UNIT",
+      "segment": "PT. Damar Jayastu Putra L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "UNIT",
+      "segment": "PT. Sandi Usaha Jaya L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "WIRG",
+      "segment": "PT Sejahtera Bersama Triwira L"
+    }
+  ],
+  "blank_classification": [
+    {
+      "period": "2026-04",
+      "ticker": "AALI",
+      "segment": "PT ASTRA INTERNATIONAL TBK L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ABMM",
+      "segment": "NOBLE INVESTMENT CORPORATION (SPC) LTD. F CAYMAN ISLANDS"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ADCP",
+      "segment": "ADHI KARYA PERSERO TBK PT. L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ADHI",
+      "segment": "PERUSAHAAN PERSEROAN (PERSERO) PT DANANTARA ASSET MANAGEMENT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ADMG",
+      "segment": "NEW WORLD GLOBAL LIMITED F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AGII",
+      "segment": "PT. ANEKA MEGA ENERGI L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AKPI",
+      "segment": "NAWA PANDUTA, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ALKA",
+      "segment": "GESIT PERKASA, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ALKA",
+      "segment": "PT SANTINILESTARI LOKAPRIMA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ALMI",
+      "segment": "PRAKINDO INVESTAMA  PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ALMI",
+      "segment": "PT GUNA INVESTINDO L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ALMI",
+      "segment": "PT ALIM INVESTINDO L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ALMI",
+      "segment": "MARINDO INVESTAMA PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AMAG",
+      "segment": "FAIRFAX ASIA LIMITED F BARBADOS"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AMAR",
+      "segment": "PT. MARVEL INVESTAMA ASIA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AMIN",
+      "segment": "SPHERE CORPORATION SDN.BHD. F MALAYSIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AMOR",
+      "segment": "ASHMORE INVESTMENT MANAGEMENT LIMITED F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ANDI",
+      "segment": "CENTRAL ENERGI PRATAMA, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ANTM",
+      "segment": "PERUSAHAAN PERSEROAN (PERSERO) PT MINERAL INDUSTRI INDONESIA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "APII",
+      "segment": "ARITA GLOBAL,PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AREA",
+      "segment": "PT. DWI TUNGGAL PUTRA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ASGR",
+      "segment": "PT ASTRA INTERNATIONAL TBK L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ASII",
+      "segment": "TOYOTA MOTOR CORPORATION F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ASLC",
+      "segment": "ADI SARANA ARMADA TBK PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ATAP",
+      "segment": "PT TRIMITRA PRAWARA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AUTO",
+      "segment": "PT ASTRA INTERNATIONAL TBK L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "AXIO",
+      "segment": "PT EXA NUSA PERSADA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BAIK",
+      "segment": "PT ANAK BAIK SEJAHTERA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BALI",
+      "segment": "CORPORATE UNITED INVESTMENTS LIMITED F VIRGIN ISLANDS, BRITISH"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BALI",
+      "segment": "MCBEAL DEVELOPMENT LIMITED F VIRGIN ISLANDS, BRITISH"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BALI",
+      "segment": "CASCADE GOLD LIMITED F VIRGIN ISLANDS, BRITISH"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BALI",
+      "segment": "ACMESTAR INVESTMENT LIMITED F VIRGIN ISLANDS, BRITISH"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BANK",
+      "segment": "BORTOLI INTERNATIONAL LTD F VIRGIN ISLANDS, BRITISH"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBCA",
+      "segment": "PT DWIMURIA INVESTAMA ANDALAN L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBCA",
+      "segment": "PT CATURGUWIRATNA SUMAPALA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBCA",
+      "segment": "PT TRICIPTA MANDHALA GUMILANG L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBKP",
+      "segment": "KOOKMIN BANK CO., LTD. F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBMD",
+      "segment": "MESTIKA BENUA MAS, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBNI",
+      "segment": "PERUSAHAAN PERSEROAN (PERSERO) PT DANANTARA ASSET MANAGEMENT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBRI",
+      "segment": "PERUSAHAAN PERSEROAN (PERSERO) PT DANANTARA ASSET MANAGEMENT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BBTN",
+      "segment": "PERUSAHAAN PERSEROAN (PERSERO) PT DANANTARA ASSET MANAGEMENT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BCIC",
+      "segment": "PT. JTRUST INVESTMENTS INDONESIA F INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BEKS",
+      "segment": "BANTEN GLOBAL DEVELOPMENT, PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BESS",
+      "segment": "PT BATULICIN ENAM SEMBILAN TRANSPORTASI L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BGTG",
+      "segment": "EQUITY DEVELOPMENT INVESTMENT, PT. L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BGTG",
+      "segment": "CENTRIX INVESTMENT LIMITED F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BISI",
+      "segment": "AGRINDO PRATAMA PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BISI",
+      "segment": "SJ BISI HOLDINGS PTE LTD F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BISI",
+      "segment": "VISTA INVESTMENT HOLDINGS PTELTD F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BLES",
+      "segment": "PT TATA UTAMA GEMILANG L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BLES",
+      "segment": "PT GLOBAL BASE UNIVERSAL L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BMRI",
+      "segment": "PT DANANTARA ASSET MANAGEMENT (PERSERO) L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BNBA",
+      "segment": "BUDIMAN KENCANA LESTARI L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BNII",
+      "segment": "PT PROSPERINDO L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BNII",
+      "segment": "SORAK FINANCIAL HOLDINGS PTE LTD F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BNII",
+      "segment": "MAYBANK OFFSHORE CORPORATE SERVICES F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BOBA",
+      "segment": "TEXTURE MAKER ENTERPRISE CO LTD F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BPII",
+      "segment": "STRAIT MERCHANTS PTE. LTD. F SINGAPORE"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BREN",
+      "segment": "PT Barito Pacific Tbk L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BRMS",
+      "segment": "WEXLER CAPITAL PTE. LTD F SINGAPORE"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BSDE",
+      "segment": "METROPOLITAN TRANSCITIES INDONESIA, PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BSDE",
+      "segment": "PT. BUMI SERPONG DAMAI Tbk L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BSSR",
+      "segment": "PT WAHANA SENTOSA CEMERLANG L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BSSR",
+      "segment": "TATA POWER INTERNATIONAL PTE LIMITED F SINGAPORE"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BSWD",
+      "segment": "BANK OF INDIA F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BTEL",
+      "segment": "PT. HUAWEI TECH INVESTMENT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BTPN",
+      "segment": "BANK CENTRAL ASIA Tbk, PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "BYAN",
+      "segment": "KOREA SOUTHERN POWER CO.,LTD. F KOREA, REPUBLIC OF"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CASA",
+      "segment": "POLAR INVESTMENT CORPORATION F MARSHALL ISLANDS"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CBPE",
+      "segment": "SANDHI PARAMA NUSA, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CBRE",
+      "segment": "PT PUKUL RATA KANAN L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CBUT",
+      "segment": "CITRA BORNEO INDAH L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CBUT",
+      "segment": "MITRA MENDAWAI SEJATI, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CBUT",
+      "segment": "KALIMANTAN SAWIT ABADI, PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CCSI",
+      "segment": "GRAHATAMA KREASIBARU L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CCSI",
+      "segment": "SAPTADAYA BUMITAMA PERSADA PT. L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CDIA",
+      "segment": "PHOENIX POWER B.V. F"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CEKA",
+      "segment": "SENTRATAMA NIAGA INDONESIA, PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CGAS",
+      "segment": "PT. DHARMA MULIA JAYA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CGAS",
+      "segment": "PT. TIRTA MARITIM NUSANTARA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CGAS",
+      "segment": "PT PETRO ASIA ENERGY L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CGAS",
+      "segment": "PT. CIPTA NYATA GEMILANG L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CHEK",
+      "segment": "PT OPTEL INVESTAMA MULIA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CHEK",
+      "segment": "HEALTHY ALLIANCE LIMITED F HONG KONG"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CHEM",
+      "segment": "PT TUNAS BAHTERA HARUM L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CITY",
+      "segment": "MAHA GEMILANG SEJAHTERA, PT L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CITY",
+      "segment": "PT SAKTI GENERASI PERDANA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CITY",
+      "segment": "PT PACIFIK MANAGEMENT BUANA L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CITY",
+      "segment": "PT CAHAYA OBOR DAMAI L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CITY",
+      "segment": "PT NUANSA INDAH KEMILAU L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "COWL",
+      "segment": "Earvin Limited F SEYCHELLES"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "COWL",
+      "segment": "FERAL INVESTMENT INC F SEYCHELLES"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CPIN",
+      "segment": "CHAROEN POKPHAND INDONESIA GROUP PT L"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CSAP",
+      "segment": "PT.BUANATATA ADISENTOSA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "CSAP",
+      "segment": "SCG RETAIL HOLDING COMPANY LIMITED F THAILAND"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "DAAZ",
+      "segment": "PT DAAZ NUSANTARA ABADI L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "DEFI",
+      "segment": "INOVASI PRIMA SENTOSA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "DEPO",
+      "segment": "PT TANCORP SURYA SUKSES L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "DEPO",
+      "segment": "PT.BUANATATA ADISENTOSA L INDONESIA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "DKHH",
+      "segment": "PT SILIWANGI DJAJAKUSUMAH HOSPITALS L"
+    }
+  ],
+  "issuer_warnings": [
+    {
+      "period": "2026-04",
+      "ticker": "DPNS",
+      "issue": "no_tbk_anchor",
+      "inferred": "DUTA PERTIWI NUSANTARA"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "ESTI",
+      "issue": "no_tbk_anchor",
+      "inferred": "EVER SHINE TEXTILE INDUSTRY"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "NAYZ",
+      "issue": "no_tbk_anchor",
+      "inferred": "HASSANA BOGA SEJAHTERA TBK"
+    },
+    {
+      "period": "2026-04",
+      "ticker": "PLAS",
+      "issue": "no_tbk_anchor",
+      "inferred": "POLARIS INVESTAMA TBK"
+    },
+    {
+      "period": "2026-05",
+      "ticker": "DPNS",
+      "issue": "no_tbk_anchor",
+      "inferred": "DUTA PERTIWI NUSANTARA"
+    },
+    {
+      "period": "2026-05",
+      "ticker": "ESTI",
+      "issue": "no_tbk_anchor",
+      "inferred": "EVER SHINE TEXTILE INDUSTRY"
+    },
+    {
+      "period": "2026-05",
+      "ticker": "NAYZ",
+      "issue": "no_tbk_anchor",
+      "inferred": "HASSANA BOGA SEJAHTERA TBK"
+    },
+    {
+      "period": "2026-05",
+      "ticker": "PLAS",
+      "issue": "no_tbk_anchor",
+      "inferred": "POLARIS INVESTAMA TBK"
+    }
+  ],
+  "issuer_prefix_misses": [],
+  "checksum_failures": [],
+  "unparsed_rows": [],
+  "repaired_rows": [
+    {
+      "period": "2026-04",
+      "line": "30-Apr-2026 FLMC FALMACO NONWOVEN INDUSTRI Tbk THERESIA INDRA WIRAWAN Individual L INDONESIAN INDONESIA 308.477.875 308.477.875 39,49"
+    }
+  ]
+}

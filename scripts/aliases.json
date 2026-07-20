@@ -1,0 +1,7 @@
+{
+  "_comment": "Manual investor-name overrides, applied before the automatic key normalization in build_data.py. Use this when the same holder appears under names that normalization cannot safely merge on its own (e.g. a genuine rebrand, or a typo in the source filing). Key = the raw name exactly as it appears in the PDF (uppercased); value = the canonical name to display and group under. Every automatic merge is listed in qa_report.json under 'merged_names' so you can audit what was combined without being asked.",
+  "_example": {
+    "PT SARATOGA INVESTAMA SEDAYA TBK": "SARATOGA INVESTAMA SEDAYA TBK PT"
+  },
+  "aliases": {}
+}

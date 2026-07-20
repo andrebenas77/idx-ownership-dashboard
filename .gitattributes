@@ -1,0 +1,6 @@
+# Normalise line endings in the repo so Windows checkouts don't produce noisy diffs.
+* text=auto eol=lf
+
+*.pdf  binary
+*.json -text
+*.js   -text
